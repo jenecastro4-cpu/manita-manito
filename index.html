@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manito Manita Gift Exchange</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎁 Manito Manita</h1>
+      <p>Create your account, pick your name, and add your wishlist!</p>
+    </header>
+
+    <!-- MAIN VIEW: Accounts List + Create Account -->
+    <main id="mainView">
+      <section class="card">
+        <h2>Participants</h2>
+        <p class="subtitle">Click your name and enter your 4-digit PIN to log in.</p>
+        <div id="accountList" class="account-grid">
+          <p class="loading">Loading accounts...</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Create Account</h2>
+        <form id="registerForm">
+          <label for="regName">Your Name</label>
+          <input type="text" id="regName" placeholder="e.g., Juan" required />
+
+          <label for="regPin">4-Digit PIN</label>
+          <input
+            type="password"
+            id="regPin"
+            maxlength="4"
+            pattern="\d{4}"
+            inputmode="numeric"
+            placeholder="e.g., 1234"
+            required
+          />
+
+          <button type="submit" class="btn-primary">Create Account</button>
+        </form>
+        <p id="regMessage" class="message"></p>
+      </section>
+    </main>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="modal hidden">
+      <div class="modal-content card">
+        <h2 id="loginTitle">Login</h2>
+        <form id="loginForm">
+          <label for="loginPin">Enter 4-Digit PIN</label>
+          <input
+            type="password"
+            id="loginPin"
+            maxlength="4"
+            pattern="\d{4}"
+            inputmode="numeric"
+            placeholder="••••"
+            required
+          />
+          <div class="modal-actions">
+            <button type="submit" class="btn-primary">Login</button>
+            <button type="button" id="closeModal" class="btn-secondary">Cancel</button>
+          </div>
+        </form>
+        <p id="loginMessage" class="message"></p>
+      </div>
+    </div>
+
+    <!-- ACCOUNT / WISHLIST / REVEAL VIEW -->
+    <section id="accountView" class="card hidden">
+      <div class="account-header">
+        <h2>Welcome, <span id="userNameDisplay"></span>! 🎄</h2>
+        <button id="logoutBtn" class="btn-secondary" type="button">Logout</button>
+      </div>
+
+      <form id="wishlistForm">
+        <label for="wishlistInput">Your Wishlist</label>
+        <textarea
+          id="wishlistInput"
+          rows="4"
+          placeholder="Write the gifts you'd love to receive (e.g., Coffee mug, Scented candle, Tote bag)..."
+        ></textarea>
+        <button type="submit" class="btn-primary">Save Wishlist</button>
+      </form>
+      <p id="wishlistMessage" class="message"></p>
+
+      <hr class="divider" />
+
+      <div id="partnerSection" class="partner-box">
+        <h3>🎁 Your Manito / Manita</h3>
+        <div id="partnerLocked" class="hidden">
+          <p class="subtitle" id="waitingStatus">
+            Registration is still open. Waiting for the organizer to lock sign-ups and run the draw.
+          </p>
+        </div>
+        <div id="partnerUnlocked" class="hidden">
+          <p class="partner-label">You are buying a gift for:</p>
+          <p id="partnerName" class="partner-name"></p>
+          <p class="partner-label">Their Wishlist:</p>
+          <div id="partnerWishlist" class="partner-wishlist"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
